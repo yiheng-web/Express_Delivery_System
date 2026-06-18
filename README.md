@@ -45,32 +45,45 @@
 
 ## 本地运行
 
-请先确保本机已安装 Node.js。建议使用 Node.js 18 或更高版本。
+请先确保本机已安装 Node.js（18+）。
 
-1. 克隆仓库：
+### 1. 克隆并安装
 
 ```bash
 git clone <你的仓库地址>
 cd <项目目录>
+
+# 安装前端依赖
+npm install --registry=https://registry.npmmirror.com
+
+# 安装后端依赖
+cd backend && npm install --registry=https://registry.npmmirror.com && cd ..
 ```
 
-2. 安装依赖：
+### 2. 启动后端（端口 3000）
 
 ```bash
-npm install
+cd backend
+npm start
 ```
 
-3. 启动开发服务器：
+首次启动会自动创建数据库和种子数据（5 个用户、4 个包裹等），无需手动操作。
+
+### 3. 启动前端（端口 5173）
+
+打开另一个终端：
 
 ```bash
 npm run dev
 ```
 
-4. 浏览器打开终端中显示的地址，默认通常为：
+### 4. 打开浏览器
 
 ```text
 http://localhost:5173
 ```
+
+> 前端开发服务器已配置代理，所有 `/api` 请求会自动转发到后端 `localhost:3000`。打开前端即可直接使用，无需额外配置。
 
 ## 测试账号
 
